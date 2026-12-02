@@ -940,6 +940,7 @@ with tab2:
                             )
 
                         images = result.get("images", [])
+                        st.write("DEBUG_images", result.get("images", []))
 
                         if not images:
                             st.error("Completed, but no output images were returned.")
