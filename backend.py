@@ -716,7 +716,7 @@ def patch_camera_refinement_workflow(workflow: dict, config: dict) -> dict:
             "Generate and select a Step 3 scene first."
         )
 
-    horizontal_angle = int(camera_control.get("horizontal_angle", 0))
+    horizontal_angle = int(camera_control.get("horizontal_angle", 0)) % 360
     vertical_angle = int(camera_control.get( "vertical_angle", 0))
     zoom = float(camera_control.get( "zoom", 5))
     default_prompts = bool( camera_control.get("default_prompts", True))
