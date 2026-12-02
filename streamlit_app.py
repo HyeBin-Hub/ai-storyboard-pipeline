@@ -353,9 +353,9 @@ def get_scene_result_candidates():
     for i, url in enumerate(TEMP_CAMERA_SOURCE_URLS, start=1):
         if url:
             normalized.append({
-                "label": f"Temporary Scene {i}",
+                "label": f"Scene {i}",
                 "image": url,
-                "filename": f"temporary_scene_{i}.png",
+                "filename": f"scene_{i}.png",
             })
 
     return normalized
