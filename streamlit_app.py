@@ -9,6 +9,10 @@ from backend import (run_face_generation, run_body_generation, run_scene_generat
 # =============================================================================================================================
 # 1. Feature Flags
 # =============================================================================================================================
+TEMP_CAMERA_SOURCE_URLS = [
+    "https://serverless-api-storage.runcomfy.net/deployment_requests/295489dc-d862-46da-8fc4-ba0bab6b70df/output/scene_4032724917_00001_.png",
+    "https://serverless-api-storage.runcomfy.net/deployment_requests/295489dc-d862-46da-8fc4-ba0bab6b70df/output/scene_4032724917_00002_.png",
+]
 ENABLE_MANUAL_REFERENCE_INPUT = False
 
 ENABLE_PRESET_2A_RESULTS = False
@@ -333,8 +337,26 @@ def get_scene_result_candidates():
     fallback_image = st.session_state.get("scene_result_image")
     fallback_filename = st.session_state.get("scene_result_filename", "")
 
+    # if not normalized and fallback_image is not None:
+    #     normalized.append({"label": "Scene 1", "image": fallback_image, "filename": fallback_filename})
+
+    # return normalized
+
     if not normalized and fallback_image is not None:
-        normalized.append({"label": "Scene 1", "image": fallback_image, "filename": fallback_filename})
+        normalized.append({
+            "label": "Scene 1",
+            "image": fallback_image,
+            "filename": fallback_filename,
+        })
+
+    # 임시 Source Scene 추가
+    for i, url in enumerate(TEMP_CAMERA_SOURCE_URLS, start=1):
+        if url:
+            normalized.append({
+                "label": f"Temporary Scene {i}",
+                "image": url,
+                "filename": f"temporary_scene_{i}.png",
+            })
 
     return normalized
 
