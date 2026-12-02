@@ -1460,18 +1460,6 @@ with tab4:
                 "The camera-refined scene will appear here.",
                 500,
             )
-        # 결과 이미지 삭제 버튼 (추가)
-        if st.session_state.get("camera_refined_result_image"):
-            if st.button("Clear Result", key="clear_camera_result"):
-                for key in (
-                    "camera_refined_candidates",
-                    "camera_refined_result_image",
-                    "camera_refined_result_filename",
-                    "camera_refined_selected_label",
-                ):
-                    st.session_state.pop(key, None)
-    
-                st.rerun()
 
     with settings_col:
         st.subheader("Camera Refinement Control")
