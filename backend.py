@@ -516,10 +516,10 @@ def patch_body_workflow(workflow: dict, config: dict) -> dict:
     seed = random.randint(1, 4_294_967_295)
     filename_prefix = (f"outfit_{character_name}_{seed}")
 
-    sampler_node = _require_node(workflow, "19", "KSampler", "Step 2B KSampler")
-    sampler_node.setdefault("inputs", {})["seed"] = seed
-
-    save_node = _require_node(workflow, "17", "SaveImage", "Step 2B SaveImage")
+    noise_node = _require_node(workflow, "42", "RandomNoise", "Step 2B RandomNoise")
+    noise_node.setdefault("inputs", {})["noise_seed"] = seed
+    
+    save_node = _require_node(workflow, "51", "SaveImage", "Step 2B SaveImage")
     save_node.setdefault("inputs", {})["filename_prefix"] = filename_prefix
 
     return workflow
@@ -539,7 +539,7 @@ def run_body_generation(api_key: str, deployment_id: str, config: dict, workflow
         timeout_seconds=timeout_seconds,
     )
 
-    raw_images = _extract_save_node_images(result_data, save_node_id="17")
+    raw_images = _extract_save_node_images(result_data, save_node_id="51")
 
     outfit_config = config.get("outfit_change", config.get("body_generation", {}))
 
