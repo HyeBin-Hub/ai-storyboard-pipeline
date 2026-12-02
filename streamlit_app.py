@@ -940,9 +940,9 @@ with tab2:
                             )
 
                         # DEBUG (추가)
-                        st.write("DEBUG_result", result)
-                        st.write("DEBUG_images", result.get("images", []))
-                        st.stop()
+                        # st.write("DEBUG_result", result)
+                        # st.write("DEBUG_images", result.get("images", []))
+                        # st.stop()
                         
                         # 기존 코드 (유지)
                         images = result.get("images", [])
