@@ -121,7 +121,7 @@
   },
   "18": {
     "inputs": {
-      "text": "Dress the character in Image 1 in the clothes shown in Image 2, using the same scene as Image 1.",
+      "text": "Dress the character in Image 1 in the top, bottom, and shoes shown in Image 2. Ensure the character wears all three items, including the shoes on both feet. Preserve the character's identity, body proportions, pose, and background.",
       "clip": [
         "10",
         0
