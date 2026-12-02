@@ -725,7 +725,7 @@ if ENABLE_PRESET_STEP4_RESULTS:
     apply_preset_step4_results()
 
 st.title("🎬 AI Storyboard Generation Pipeline")
-st.caption("A ComfyUI-based generation pipeline for character-consistent cinematic storyboard creation and camera-angle refinement")
+# st.caption("A ComfyUI-based generation pipeline for character-consistent cinematic storyboard creation and camera-angle refinement")
 
 render_manual_reference_inputs()
 
@@ -801,10 +801,10 @@ with tab1:
 # =============================================================================================================================
 with tab2:
     st.header("Step 2. Character Reference Generation")
-    st.caption(
-        "Generate character appearances first, then apply garment "
-        "references to build the final character references for scene generation."
-    )
+    # st.caption(
+    #     "Generate character appearances first, then apply garment "
+    #     "references to build the final character references for scene generation."
+    # )
 
     # ------------------- 2A. Character Appearance Generation ------------------- 
     with st.container(border=True):
@@ -1436,10 +1436,10 @@ with tab3:
 # =============================================================================================================================
 with tab4:
     st.header("Step 4. Camera Refinement")
-    st.caption(
-        "Refine the camera viewpoint of a generated Step 3 scene "
-        "using Qwen Multi-Angle Camera control."
-    )
+    # st.caption(
+    #     "Refine the camera viewpoint of a generated Step 3 scene "
+    #     "using Qwen Multi-Angle Camera control."
+    # )
 
     preview_col, settings_col = st.columns([1.6, 1.1], gap="large")
 
