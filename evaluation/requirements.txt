@@ -1,0 +1,35 @@
+# Evaluation notebooks were run on Google Colab (Tesla T4), each in its own runtime.
+# The ImageReward notebook needs an older transformers than the SegFormer/DINOv2 notebook,
+# so install only the group for the notebook you run.
+
+# --- common -------------------------------------------------------------------
+pandas
+numpy
+pillow
+matplotlib
+tqdm
+requests
+
+# --- 01_character_appearance/character_prompt_adherence.ipynb
+# --- 03_scene_generation/scene_prompt_adherence.ipynb
+# OpenAI API (o3-2025-04-16) via requests; set OPENAI_API_KEY in Colab Secrets.
+
+# --- 02_outfit_change/arcface_identity.ipynb
+# --- 03_scene_generation/multi_character_arcface.ipynb
+# insightface==0.7.3
+# onnxruntime-gpu
+# opencv-python-headless
+
+# --- 02_outfit_change/garment_similarity_segformer_dinov2.ipynb
+# torch
+# transformers            # latest; sayeed99/segformer-b3-fashion, facebook/dinov2-base
+# accelerate
+# safetensors
+# scipy
+
+# --- imagereward_character_scene.ipynb
+# torch
+# image-reward
+# git+https://github.com/openai/CLIP.git
+# transformers==4.45.2
+# tokenizers==0.20.3
