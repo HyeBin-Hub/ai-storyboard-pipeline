@@ -1,0 +1,346 @@
+{
+  "status": "approved",
+  "prompts": {
+    "character": {
+      "boy": "A nine-year-old South Korean boy, slim build, stands barefoot in a full-body shot\nagainst a plain gray backdrop; he wears a simple white tee and black shorts,\nhis buzz-cut black hair framing round brown eyes, peachy small lips,\nand a softly squared jawline — cautiously poised under even light.",
+      "girl": "A nine-year-old South Korean girl, barefoot and wearing a white tee with black shorts, stands against a gray backdrop—slim frame, braided pigtails, brown double-lidded eyes, peachy small lips, cautious gaze, softly squared jawline, natural skin texture under even light.."
+    },
+    "scene": {
+      "Scene1": "In a vast Red Sorghum Field under cloudy, windy skies, the boy from image 1 walks on the left while the girl from image 2 walks beside him on the right, both moving steadily toward the right edge of the frame; captured in a long shot, full-body framing, eye level, side camera angle positioned to the right, evoking a vintage cinematic tone.",
+      "Scene2": "Standing shoulder-to-shoulder against the backdrop of the Red Sorghum Field under cloudy winds, the boy from image 1 faces forward on the left, while the girl from image 2 stands slightly ahead on the right, extending her right hand to point directly toward the center of the screen; filmed as a medium shot focusing on upper bodies, centered composition, frontal perspective at eye level, maintaining vintage cinematic aesthetics.",
+      "Scene3": "Within the expansive blend of Red Sorghum, melon, and radish fields beneath a gusty, overcast sky, the boy from image 1 pulls a radish firmly in his hands, occupying the right foreground, while the girl from image 2 remains further back on the left background gazing intently at him; rendered in a wide shot capturing the boy in a knee-shot framing and the girl fully extended behind him, viewed from a side-angle at eye level, preserving the cinematic, vintage ambiance."
+    }
+  },
+  "checklists": {
+    "character": {
+      "boy": [
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one boy clearly visible in the image?"
+        },
+        {
+          "category": "BODY",
+          "question": "Does the boy have a slim build?"
+        },
+        {
+          "category": "BODY",
+          "question": "Is the boy barefoot?"
+        },
+        {
+          "category": "POSE",
+          "question": "Is the boy standing?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the boy wearing a T-shirt?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the T-shirt white?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the boy wearing shorts?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Are the shorts black?"
+        },
+        {
+          "category": "HAIR",
+          "question": "Does the boy have a buzz-cut hairstyle?"
+        },
+        {
+          "category": "HAIR",
+          "question": "Does the boy have black hair?"
+        },
+        {
+          "category": "FACE",
+          "question": "Do the boy's lips appear small?"
+        },
+        {
+          "category": "FACE",
+          "question": "Are the boy's lips peach-colored?"
+        },
+        {
+          "category": "FACE",
+          "question": "Does the boy have a softly squared jawline?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Is the boy shown in a full-body view with his entire body visible?"
+        },
+        {
+          "category": "BACKGROUND",
+          "question": "Is the background plain?"
+        },
+        {
+          "category": "BACKGROUND",
+          "question": "Is the background gray?"
+        },
+        {
+          "category": "LIGHTING",
+          "question": "Is the lighting on the boy visually even?"
+        }
+      ],
+      "girl": [
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one girl clearly visible in the image?"
+        },
+        {
+          "category": "BODY",
+          "question": "Does the girl have a slim frame?"
+        },
+        {
+          "category": "BODY",
+          "question": "Is the girl barefoot?"
+        },
+        {
+          "category": "POSE",
+          "question": "Is the girl standing?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the girl wearing a T-shirt?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the T-shirt white?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Is the girl wearing shorts?"
+        },
+        {
+          "category": "CLOTHING",
+          "question": "Are the shorts black?"
+        },
+        {
+          "category": "HAIR",
+          "question": "Does the girl have braided pigtails?"
+        },
+        {
+          "category": "FACE",
+          "question": "Do the girl's eyes appear double-lidded?"
+        },
+        {
+          "category": "FACE",
+          "question": "Do the girl's lips appear small?"
+        },
+        {
+          "category": "FACE",
+          "question": "Are the girl's lips peachy in color?"
+        },
+        {
+          "category": "FACE",
+          "question": "Does the girl have a softly squared jawline?"
+        },
+        {
+          "category": "EXPRESSION",
+          "question": "Does the girl display a cautious gaze?"
+        },
+        {
+          "category": "SKIN",
+          "question": "Does the girl's skin show natural texture?"
+        },
+        {
+          "category": "BACKGROUND",
+          "question": "Is the backdrop gray?"
+        },
+        {
+          "category": "LIGHTING",
+          "question": "Is the lighting on the girl even?"
+        }
+      ]
+    },
+    "scene": {
+      "Scene1": [
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one boy visible in the scene?"
+        },
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one girl visible in the scene?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the boy depicted in a walking posture?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the girl depicted in a walking posture?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the boy visually oriented toward the right side of the frame?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the girl visually oriented toward the right side of the frame?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Is the boy positioned to the left of the girl?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Are the boy and girl positioned beside each other?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Is the scene set in a red sorghum field?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Is the sky cloudy?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Are both characters shown in a long shot?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Are both characters fully visible from head to toe?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the camera viewpoint at eye level?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the scene viewed from a side camera angle?"
+        },
+        {
+          "category": "STYLE",
+          "question": "Does the image exhibit a vintage cinematic tone?"
+        }
+      ],
+      "Scene2": [
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one boy visible in the scene?"
+        },
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one girl visible in the scene?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the boy facing forward?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the girl extending her right hand?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the girl's extended right hand pointing toward the center of the image?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Is the boy positioned to the left of the girl?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Are the boy and girl positioned shoulder-to-shoulder?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Is the scene set in a red sorghum field?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Is the sky cloudy?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Are the characters shown in a medium shot?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Does the framing primarily focus on the characters' upper bodies?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Is the overall composition centered?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the scene viewed from a frontal perspective?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the camera viewpoint at eye level?"
+        },
+        {
+          "category": "STYLE",
+          "question": "Does the image exhibit a vintage cinematic aesthetic?"
+        }
+      ],
+      "Scene3": [
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one boy visible in the scene?"
+        },
+        {
+          "category": "INSTANCE",
+          "question": "Is exactly one girl visible in the scene?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the boy pulling a radish?"
+        },
+        {
+          "category": "ACTION",
+          "question": "Is the girl looking toward the boy?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Is the boy positioned in the right foreground?"
+        },
+        {
+          "category": "SPATIAL",
+          "question": "Is the girl positioned in the left background?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Is the boy framed approximately from the knees upward?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Is the girl shown in full-body view?"
+        },
+        {
+          "category": "FRAMING",
+          "question": "Is the scene presented as a wide shot?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the scene viewed from a side angle?"
+        },
+        {
+          "category": "VIEWPOINT",
+          "question": "Is the camera viewpoint at eye level?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Are red sorghum plants visible in the field?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Are radish plants visible in the field?"
+        },
+        {
+          "category": "ENVIRONMENT",
+          "question": "Is the sky overcast?"
+        },
+        {
+          "category": "STYLE",
+          "question": "Does the image exhibit a cinematic vintage visual style?"
+        }
+      ]
+    }
+  }
+}

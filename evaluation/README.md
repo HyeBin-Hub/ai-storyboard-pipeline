@@ -8,23 +8,21 @@ Character Appearance, Outfit Change, Scene Generation에 사용할 모델을 비
 | Outfit Change | Face Similarity, Garment Similarity |
 | Scene Generation | Prompt Adherence, Face Similarity, Image Preference |
 
-## Notebooks
+## Scripts
 
-```text
-evaluation/
-├── 01_character_appearance/
-│   └── character_prompt_adherence.ipynb          # o3 Atomic Checklist, 1,020 판정
-├── 02_outfit_change/
-│   ├── arcface_identity.ipynb                    # InsightFace buffalo_l
-│   └── garment_similarity_segformer_dinov2.ipynb # SegFormer-B3 Fashion + DINOv2 Base
-├── 03_scene_generation/
-│   ├── scene_prompt_adherence.ipynb              # o3 Atomic Checklist, 900 판정
-│   └── multi_character_arcface.ipynb             # 2인 얼굴 매칭
-├── imagereward_character_scene.ipynb             # ImageReward-v1.0 (01, 03 공통)
-└── requirements.txt
-```
+| 파일 | 평가 대상 |
+| --- | --- |
+| [checklist_generation.py](checklist_generation.py) | 캐릭터 및 장면 문항 생성, 검토 및 승인 |
+| [prompt_adherence_evaluation.py](prompt_adherence_evaluation.py) | 캐릭터 및 장면의 프롬프트 반영도 |
+| [arcface_evaluation.py](arcface_evaluation.py) | 의상 변경 및 장면 생성 후 얼굴 유사도 |
+| [garment_similarity.py](garment_similarity.py) | Grounding DINO, SAM 2 및 DINOv2를 이용한 의상 유사도 |
+| [imagereward_evaluation.py](imagereward_evaluation.py) | 캐릭터 및 장면의 이미지 선호도 |
 
-아래 결과는 최초 실험 기준입니다. Scene Face Similarity의 재평가 결과는 [Reproduction](#reproduction)에 별도로 기록했습니다.
+[checklists.json](checklists.json)은 기존 노트북의 최종 프롬프트와 확정 문항 79개를 옮긴 파일입니다. 캐릭터 2명은 각각 17문항, 장면 3개는 각각 15문항입니다.
+
+## 기존 실험 결과
+
+아래 수치는 기존 노트북에서 얻은 결과입니다. 현재 스크립트는 의상 분할에 Grounding DINO와 SAM 2를 사용하고 ArcFace 얼굴 검출 크기를 1024 × 1024로 설정합니다. 이 설정으로 다시 평가한 수치는 포함하지 않았습니다.
 
 ## 1. Character Appearance
 
@@ -118,12 +116,18 @@ Prompt Adherence와 ImageReward를 기준으로 FLUX.2 Klein을 선택했습니�
 
 ## Reproduction
 
-평가 노트북은 Google Colab에서 개별 런타임으로 실행했습니다. 패키지는 노트북별로 [`requirements.txt`](requirements.txt)를 참고하세요.
+저장소 루트에서 공통 패키지를 설치하고, [requirements.txt](requirements.txt)에서 실행할 스크립트의 추가 패키지를 확인합니다. ImageReward와 의상 평가는 서로 다른 가상 환경을 권장합니다.
 
-- o3 판정 노트북은 Colab Secrets에 `OPENAI_API_KEY`가 필요합니다.
+```bash
+python -m pip install -r evaluation/requirements.txt
+python evaluation/prompt_adherence_evaluation.py --help
+python evaluation/checklist_generation.py --help
+```
+
+- OpenAI API를 사용하는 평가 및 문항 생성에는 환경 변수 `OPENAI_API_KEY`가 필요하며 비용이 발생할 수 있습니다.
 - 평가에 사용한 생성 이미지(`Step1.zip`, `Step2.zip`, `Step3.zip`)는 저장소에 포함하지 않았습니다. 따라서 공개 코드만으로 동일 데이터에 대한 수치를 재현할 수는 없습니다.
 
-### Re-evaluation
+### 기존 재평가 기록
 
 ImageReward(Step 1, 3)와 Garment Similarity(Step 2)의 모델별 평균은 재평가에서 최초 실험과 소수점 넷째 자리까지 일치했습니다.
 
@@ -134,7 +138,7 @@ Scene Generation의 Face Similarity는 검출 입력 크기 640 × 640, CPU 환�
 | FLUX.2 Klein | 0.4541 | 0.3531 | 0.3531 |
 | Qwen-Image-Edit-2511 | 0.4597 | 0.3363 | 0.3363 |
 
-원본 코드의 재실행 평균은 Shot별 평균에서 계산한 근사값입니다. 두 코드의 Shot별 평균은 최대 0.0001 차이가 났습니다. 최초 실험과의 차이 원인은 확인하지 못했습니다. 리팩토링한 Python 스크립트는 아직 이 브랜치에 반영하지 않았습니다.
+원본 코드의 재실행 평균은 Shot별 평균에서 계산한 근사값입니다. 두 코드의 Shot별 평균은 최대 0.0001 차이가 났습니다. 최초 실험과의 차이 원인은 확인하지 못했습니다.
 
 ## Limitations
 

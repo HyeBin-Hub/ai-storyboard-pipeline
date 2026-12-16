@@ -23,7 +23,7 @@
 | [preset_results.py](preset_results.py) | 테스트용 생성 결과 |
 | [workflows/](workflows/) | ComfyUI 워크플로우 JSON |
 | [custom_nodes/](custom_nodes/storyboard_nodes/README.md) | CSV 파싱 및 장면 프롬프트 구성 노드 |
-| [evaluation/](evaluation/README.md) | 단계별 모델 비교 결과 및 평가 노트북 |
+| [evaluation/](evaluation/README.md) | 단계별 모델 비교 결과 및 평가 스크립트 |
 | [tests/](tests/) | 커스텀 노드 테스트 |
 
 ## Setup
