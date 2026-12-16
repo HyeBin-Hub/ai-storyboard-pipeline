@@ -16,10 +16,6 @@ from app_constants import (
     LIPS_SHAPE_OPTIONS,
     NATIONALITY_OPTIONS,
     SKIN_DEFAULTS,
-    ENABLE_PRESET_2A_RESULTS,
-    ENABLE_PRESET_2B_RESULTS,
-    ENABLE_PRESET_STEP3_RESULTS,
-    ENABLE_PRESET_STEP4_RESULTS,
 )
 from app_helpers import (
     build_body_ui_config,
@@ -41,12 +37,6 @@ from app_helpers import (
     uploaded_image_to_data_uri,
 )
 from ui_components import render_empty_preview_box, render_image_preview_box
-from preset_results import (
-    apply_preset_2a_results,
-    apply_preset_2b_results,
-    apply_preset_step3_results,
-    apply_preset_step4_results,
-)
 from backend import (
     run_face_generation,
     run_body_generation,
@@ -63,18 +53,6 @@ st.set_page_config(
 )
 
 clear_disabled_manual_reference_state()
-
-if ENABLE_PRESET_2A_RESULTS:
-    apply_preset_2a_results()
-
-if ENABLE_PRESET_2B_RESULTS:
-    apply_preset_2b_results()
-
-if ENABLE_PRESET_STEP3_RESULTS:
-    apply_preset_step3_results()
-
-if ENABLE_PRESET_STEP4_RESULTS:
-    apply_preset_step4_results()
 
 st.title("🎬 AI Storyboard Generation Pipeline")
 # st.caption("A ComfyUI-based generation pipeline for character-consistent cinematic storyboard creation and camera-angle refinement")

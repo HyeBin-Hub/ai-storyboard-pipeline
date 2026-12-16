@@ -20,7 +20,6 @@
 | [app_helpers.py](app_helpers.py) | CSV 처리, 세션 상태 관리, 워크플로우 입력 구성 |
 | [ui_components.py](ui_components.py) | 이미지 미리보기와 빈 화면 안내 |
 | [backend.py](backend.py) | ComfyUI 워크플로우 설정 및 RunComfy API 호출 |
-| [preset_results.py](preset_results.py) | 테스트용 생성 결과 |
 | [workflows/](workflows/) | ComfyUI 워크플로우 JSON |
 | [custom_nodes/](custom_nodes/storyboard_nodes/README.md) | CSV 파싱 및 장면 프롬프트 구성 노드 |
 | [evaluation/](evaluation/README.md) | 단계별 모델 비교 결과 및 평가 스크립트 |
